@@ -3,7 +3,7 @@ import * as ExtensionDetailViewWorker from '../ExtensionDetailViewWorker/Extensi
 import * as GetViewletSize from '../GetViewletSize/GetViewletSize.js'
 import * as Platform from '../Platform/Platform.js'
 
-export const create = (id: any, uri: string, x: number, y: number, width: number, height: number) => {
+export const create = (id: number, uri: string, x: number, y: number, width: number, height: number) => {
   return {
     name: '',
     uri,

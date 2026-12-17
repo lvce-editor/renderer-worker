@@ -1,4 +1,6 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- this module reads MainState/EditorGroup fields (x, y, tabHeight, uid, optional focusedIndex) that the TS types do not declare yet
 // @ts-nocheck
+import type { EditorGroupEditor } from '../EditorGroup/EditorGroup.ts'
 import type { MainState, MainStateResult } from './ViewletMainTypes.ts'
 import * as Viewlet from '../Viewlet/Viewlet.js'
 import * as ViewletManager from '../ViewletManager/ViewletManager.js'
@@ -21,7 +23,7 @@ export const closeTabsRight = async (state: MainState): Promise<MainStateResult>
     // view is kept the same, only tabs are closed
   } else {
     // view needs to be switched to focused index
-    const previousEditor = editors[activeIndex]
+    const previousEditor = editors[activeIndex] as EditorGroupEditor | undefined
     let disposeCommands = []
     if (previousEditor) {
       const previousUid = previousEditor.uid
@@ -37,12 +39,12 @@ export const closeTabsRight = async (state: MainState): Promise<MainStateResult>
     const moduleId = await ViewletMap.getModuleId(uri)
     const uid = newActiveEditor.uid
     const instance = ViewletManager.create(ViewletModule.load, moduleId, state.uid, uri, x, y, width, contentHeight)
-    // @ts-ignore
+    // @ts-expect-error file is @ts-nocheck; kept for when type checking is re-enabled
     instance.show = false
     instance.setBounds = false
     instance.uid = uid
     const focus = true
-    // @ts-ignore
+    // @ts-expect-error file is @ts-nocheck; kept for when type checking is re-enabled
     const instanceCommands = await ViewletManager.load(instance, focus, false, {})
     commands.push(...instanceCommands)
     commands.push(['Viewlet.setBounds', uid, x, state.tabHeight, width, contentHeight])

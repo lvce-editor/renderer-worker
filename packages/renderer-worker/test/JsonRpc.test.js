@@ -1,3 +1,4 @@
+/* eslint-disable rpc/no-manual-json-rpc-messages -- these tests exercise the raw JSON-RPC wire format of the worker's own IPC layer */
 import { expect, jest, test } from '@jest/globals'
 import * as Callback from '../src/parts/Callback/Callback.js'
 import * as JsonRpc from '../src/parts/JsonRpc/JsonRpc.js'

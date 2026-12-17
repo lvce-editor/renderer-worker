@@ -4,7 +4,7 @@ import * as Platform from '../Platform/Platform.js'
 import * as TextSearchWorker from '../TextSearchWorker/TextSearchWorker.js'
 import * as Workspace from '../Workspace/Workspace.js'
 
-export const create = (id: any, uri: string, x: number, y: number, width: number, height: number): SearchState => {
+export const create = (id: number, uri: string, x: number, y: number, width: number, height: number): SearchState => {
   return {
     uid: id,
     x,
@@ -16,7 +16,7 @@ export const create = (id: any, uri: string, x: number, y: number, width: number
   }
 }
 
-const doCreate = async (state: any): Promise<void> => {
+const doCreate = async (state: SearchState): Promise<void> => {
   const itemHeight = 22
   const value = ''
   const replacement = ''
@@ -36,7 +36,7 @@ const doCreate = async (state: any): Promise<void> => {
   )
 }
 
-export const loadContent = async (state: SearchState, savedState: any): Promise<SearchState> => {
+export const loadContent = async (state: SearchState, savedState: unknown): Promise<SearchState> => {
   await doCreate(state)
   await TextSearchWorker.invoke('TextSearch.loadContent', state.uid, savedState)
   const diffResult = await TextSearchWorker.invoke('TextSearch.diff2', state.uid)

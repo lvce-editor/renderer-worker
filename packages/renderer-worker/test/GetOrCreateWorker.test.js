@@ -1,3 +1,4 @@
+/* eslint-disable rpc/no-manual-json-rpc-messages -- these tests exercise the raw JSON-RPC wire format of the worker's own IPC layer */
 import { beforeEach, expect, jest, test } from '@jest/globals'
 
 jest.unstable_mockModule('../src/parts/JsonRpc/JsonRpc.js', () => ({

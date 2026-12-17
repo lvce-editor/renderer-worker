@@ -14,8 +14,8 @@ export const setPort = async (uid: number, port: MessagePort, origin: string, po
 }
 
 /**
- * @deprecated
- */
+@deprecated
+*/
 export const getWebViewInfo = (providerId: string) => {
   return ExtensionHostWorker.invoke('ExtensionHostWebView.getWebViewInfo', providerId)
 }

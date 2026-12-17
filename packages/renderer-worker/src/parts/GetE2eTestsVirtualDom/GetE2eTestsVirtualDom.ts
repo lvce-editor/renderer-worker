@@ -1,3 +1,4 @@
+import type { VisibleE2eTest } from '../VisibleE2eTest/VisibleE2eTest.ts'
 import * as ClassNames from '../ClassNames/ClassNames.js'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.js'
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.js'
@@ -18,9 +19,9 @@ const getIconClass = (isActive) => {
   return ClassNames.MaskIconPlay
 }
 
-const getTestDom = (test: any) => {
+const getTestDom = (test: VisibleE2eTest) => {
   const { name, isActive } = test
-  const dom: any[] = []
+  const dom: unknown[] = []
   const iconClass = getIconClass(isActive)
   dom.push(
     {
@@ -49,7 +50,7 @@ const getTestDom = (test: any) => {
   return dom
 }
 
-export const getE2eTestsVirtualDom = (tests: any[]) => {
+export const getE2eTestsVirtualDom = (tests: readonly VisibleE2eTest[]) => {
   return [
     {
       type: VirtualDomElements.Div,

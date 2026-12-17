@@ -1,4 +1,4 @@
-export const walkValue = (value: unknown, transferrables: unknown[], isTransferrable: (value: any) => boolean) => {
+export const walkValue = (value: unknown, transferrables: unknown[], isTransferrable: (value: unknown) => boolean) => {
   if (!value) {
     return
   }
@@ -12,10 +12,12 @@ export const walkValue = (value: unknown, transferrables: unknown[], isTransferr
     }
     return
   }
-  if (typeof value === 'object') {
-    for (const property of Object.values(value)) {
-      walkValue(property, transferrables, isTransferrable)
-    }
+  if (typeof value !== 'object') {
     return
   }
+
+  for (const property of Object.values(value)) {
+    walkValue(property, transferrables, isTransferrable)
+  }
+  return
 }

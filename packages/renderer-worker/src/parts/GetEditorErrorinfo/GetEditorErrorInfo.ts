@@ -2,11 +2,11 @@ import type { EditorErrorInfo } from '../EditorErrorInfo/EditorErrorInfo.ts'
 import * as EditorErrorType from '../EditorErrorType/EditorErrorType.ts'
 import * as ErrorCodes from '../ErrorCodes/ErrorCodes.js'
 
-const isFileNotFoundError = (error: any) => {
-  return error && error.code === ErrorCodes.ENOENT
+const isFileNotFoundError = (error: unknown) => {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === ErrorCodes.ENOENT
 }
 
-export const getEditorErrorInfo = (error: any): EditorErrorInfo => {
+export const getEditorErrorInfo = (error: unknown): EditorErrorInfo => {
   if (isFileNotFoundError(error)) {
     return {
       type: EditorErrorType.Error,

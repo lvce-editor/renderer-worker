@@ -9,30 +9,30 @@ const getEditors = (group) => {
   return group.editors
 }
 
-const getResizeCommands = async (groups, width, tabHeight, y): Promise<readonly any[]> => {
+const getResizeCommands = async (groups, width, tabHeight, y): Promise<readonly unknown[]> => {
   if (groups.length === 0) {
     return []
   }
   const splitWidth = width / groups.length
-  const allCommands: any[] = []
+  const allCommands: unknown[] = []
   for (const group of groups) {
     const { editors } = group
-    if (editors.length > 0) {
-      const editor = editors[0]
-      const resizeCommands = await Viewlet.resize(editor.uid, {
-        x: group.x,
-        y: y + group.y + tabHeight,
-        width: splitWidth,
-        height: group.height - tabHeight,
-      })
-      allCommands.push(...resizeCommands)
+    if (editors.length === 0) {
+      continue
     }
+    const editor = editors[0]
+    const resizeCommands = await Viewlet.resize(editor.uid, {
+      x: group.x,
+      y: y + group.y + tabHeight,
+      width: splitWidth,
+      height: group.height - tabHeight,
+    })
+    allCommands.push(...resizeCommands)
   }
   return allCommands
 }
 
 export const closeGroupAllEditors = async (state: MainState, groupIndex: number) => {
-  // @ts-ignore
   const { groups, uid, width, tabHeight, y } = state
   const group = groups[groupIndex]
   const editors = getEditors(group)
