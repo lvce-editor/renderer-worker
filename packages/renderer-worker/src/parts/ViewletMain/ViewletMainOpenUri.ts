@@ -69,10 +69,12 @@ export const openUri = async (state, uri, focus = true, { preview = false, ...co
   }
   for (let i = 0; i < editors.length; i++) {
     const editor = editors[i]
-    if (editor.uri === uri && // @ts-ignore
-      editor.opener === context.opener) {
-        return ViewletMainFocusIndex.focusIndex(state, i)
-      }
+    if (
+      editor.uri === uri && // @ts-ignore
+      editor.opener === context.opener
+    ) {
+      return ViewletMainFocusIndex.focusIndex(state, i)
+    }
   }
   // TODO editor needs to be disposed when closing
   //  other tabs and closing all tabs
@@ -117,7 +119,9 @@ export const openUri = async (state, uri, focus = true, { preview = false, ...co
   }
   // @ts-ignore
   const commands = await ViewletManager.load(instance, focus)
-  const { focusCommands, otherCommands } = focus ? getCommandsWithDeferredFocus(commands, instanceUid) : { focusCommands: [], otherCommands: commands }
+  const { focusCommands, otherCommands } = focus
+    ? getCommandsWithDeferredFocus(commands, instanceUid)
+    : { focusCommands: [], otherCommands: commands }
   otherCommands.push(['Viewlet.setBounds', instanceUid, activeGroup.x, tabHeight, activeGroup.width, contentHeight])
   let tabsUid = state.tabsUid
   if (tabsUid === -1) {

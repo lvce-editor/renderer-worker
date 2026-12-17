@@ -24,4 +24,3 @@ test('csv - default opener uses webview', async () => {
 test('csv - editor opener uses text editor', async () => {
   expect(await ViewletMap.getModuleId('/test/file.csv', 'editor')).toBe(ViewletModuleId.EditorText)
 })
-

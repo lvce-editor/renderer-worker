@@ -1,8 +1,8 @@
 import * as I18NString from '../I18NString/I18NString.js'
 
 /**
- * @enum {string}
- */
+@enum {string}
+*/
 const UiStrings = {
   Output: 'output',
   ClearOutput: 'clear output',

@@ -6,8 +6,7 @@ export const closeActiveEditor = (state: MainState) => {
   if (activeGroupIndex === -1) {
     return state
   }
-  const group = groups[activeGroupIndex]
-  const { activeIndex } = group
+  const { activeIndex } = groups[activeGroupIndex]
   return closeEditor(state, activeIndex)
 }
 
