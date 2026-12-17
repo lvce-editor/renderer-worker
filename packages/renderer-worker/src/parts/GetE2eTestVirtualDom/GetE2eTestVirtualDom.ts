@@ -1,6 +1,6 @@
 import * as VirtualDomElements from '../VirtualDomElements/VirtualDomElements.js'
 
-export const getE2eTestVirtualDom = (content: any) => {
+export const getE2eTestVirtualDom = (content: unknown) => {
   return [
     {
       type: VirtualDomElements.Div,

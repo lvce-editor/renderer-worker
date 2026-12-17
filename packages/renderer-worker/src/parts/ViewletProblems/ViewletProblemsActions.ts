@@ -7,7 +7,18 @@ import * as MaskIcon from '../MaskIcon/MaskIcon.js'
 import * as ProblemStrings from '../ProblemStrings/ProblemStrings.js'
 import * as ProblemsViewMode from '../ProblemsViewMode/ProblemsViewMode.js'
 
-export const getActions = (state: any): readonly ViewletAction[] => {
+interface ProblemsActionsState {
+  readonly problems: readonly unknown[]
+  readonly collapsedUris: readonly string[]
+  readonly focusedIndex: number
+  readonly filterValue: string
+  readonly width: number
+  readonly smallWidthBreakPoint: number
+  readonly inputSource: number
+  readonly viewMode: number
+}
+
+export const getActions = (state: ProblemsActionsState): readonly ViewletAction[] => {
   const visibleCount = GetVisibleProblems.getVisibleProblems(state.problems, state.collapsedUris, state.focusedIndex, state.filterValue).length
   const problemsCount = state.problems.length
   const isSmall = state.width <= state.smallWidthBreakPoint

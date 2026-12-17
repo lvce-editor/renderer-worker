@@ -100,7 +100,14 @@ export const handleSashCornerPointerUp = (state) => {
 
 export const hasFunctionalResize = true
 
-export const resize = (state: E2eTestState, dimensions: any): E2eTestState => {
+interface Dimensions {
+  readonly x: number
+  readonly y: number
+  readonly width: number
+  readonly height: number
+}
+
+export const resize = (state: E2eTestState, dimensions: Dimensions): E2eTestState => {
   const newTransform = getPreviewTransform(dimensions.width, dimensions.height)
   return {
     ...state,

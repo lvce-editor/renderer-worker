@@ -95,7 +95,7 @@ export const runAll = (state: E2eState): E2eState => {
 
 export const handleContextMenu = async (state: E2eState, button, x, y): Promise<E2eState> => {
   const index = getIndex(state.y, y)
-  // @ts-ignore
+  // @ts-expect-error state is readonly; this handler intentionally mutates the stored state before showing the context menu
   state.index = index
   await ContextMenu.show(x, y, MenuEntryId.E2eTests)
   return state

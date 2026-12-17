@@ -1,4 +1,4 @@
 export interface AboutState {
-  readonly commands: any[]
+  readonly commands: unknown[]
   readonly id: number
 }

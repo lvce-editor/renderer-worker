@@ -1,9 +1,9 @@
-export const removeValues = (value: unknown, toRemove: readonly unknown[]): any => {
+export const removeValues = (value: unknown, toRemove: readonly unknown[]): unknown => {
   if (!value) {
     return value
   }
   if (Array.isArray(value)) {
-    const newItems: any[] = []
+    const newItems: unknown[] = []
     for (const item of value) {
       if (!toRemove.includes(item)) {
         newItems.push(removeValues(item, toRemove))

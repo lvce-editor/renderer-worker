@@ -56,6 +56,7 @@ export const wrap = (port) => {
       this.port.postMessage(message, transfer)
     },
     dispose() {
+      // eslint-disable-next-line rpc/no-manual-json-rpc-messages -- raw IPC wrapper with no rpc instance; it notifies the worker before closing the port
       this.port.postMessage({
         jsonrpc: '2.0',
         method: 'Exit.exit',

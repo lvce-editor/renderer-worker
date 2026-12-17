@@ -19,8 +19,8 @@ const isFocusCommand = (command, uid) => {
 }
 
 export const getCommandsWithDeferredFocus = (commands, uid) => {
-  const focusCommands: any[] = []
-  const otherCommands: any[] = []
+  const focusCommands: unknown[] = []
+  const otherCommands: unknown[] = []
   for (const command of commands) {
     if (isFocusCommand(command, uid)) {
       focusCommands.push(command)
@@ -34,7 +34,14 @@ export const getCommandsWithDeferredFocus = (commands, uid) => {
   }
 }
 
-export const openUri = async (state, uri, focus = true, { preview = false, ...context }: any = {}) => {
+export interface OpenUriOptions {
+  readonly preview?: boolean
+  readonly opener?: unknown
+  readonly [key: string]: unknown
+}
+
+// eslint-disable-next-line unicorn/prefer-options-parameter -- exposed as the Main.openUri command, which callers invoke with positional (uri, focus, options) arguments
+export const openUri = async (state, uri, focus = true, { preview = false, ...context }: OpenUriOptions = {}) => {
   Assert.object(state)
   Assert.string(uri)
   const { tabFontWeight, tabFontSize, tabFontFamily, tabLetterSpacing, groups, activeGroupIndex, tabHeight } = state
@@ -42,7 +49,6 @@ export const openUri = async (state, uri, focus = true, { preview = false, ...co
   const y = state.y + tabHeight
   const width = state.width
   const contentHeight = state.height - tabHeight
-  // @ts-ignore
   const moduleId = await ViewletMap.getModuleId(uri, context.opener)
   let activeGroup = groups[activeGroupIndex]
   activeGroup ||= {
@@ -60,7 +66,6 @@ export const openUri = async (state, uri, focus = true, { preview = false, ...co
 
   const previousEditor = editors[activeIndex]
   let disposeCommands
-  // @ts-ignore
   if (previousEditor && previousEditor.uri === uri && previousEditor.opener === context.opener) {
     return {
       newState: state,
@@ -69,10 +74,7 @@ export const openUri = async (state, uri, focus = true, { preview = false, ...co
   }
   for (let i = 0; i < editors.length; i++) {
     const editor = editors[i]
-    if (
-      editor.uri === uri && // @ts-ignore
-      editor.opener === context.opener
-    ) {
+    if (editor.uri === uri && editor.opener === context.opener) {
       return ViewletMainFocusIndex.focusIndex(state, i)
     }
   }
@@ -105,7 +107,6 @@ export const openUri = async (state, uri, focus = true, { preview = false, ...co
   const newActiveIndex = newEditors.length - 1
   const newGroup = { ...activeGroup, editors: newEditors, activeIndex: newActiveIndex }
   const newGroups = [...groups.slice(0, activeGroupIndex), newGroup, ...groups.slice(activeGroupIndex + 1)]
-  // @ts-ignore
   instance.show = false
   instance.setBounds = false
   ViewletStates.setState(state.uid, {
@@ -114,10 +115,8 @@ export const openUri = async (state, uri, focus = true, { preview = false, ...co
     groups: newGroups,
     pendingUid: instanceUid,
   })
-  if (context) {
-    instance.args = [context]
-  }
-  // @ts-ignore
+  instance.args = [context]
+  // @ts-expect-error the partial viewlet from ViewletManager.create does not match the parameter type inferred from ViewletManager.load's JS defaults
   const commands = await ViewletManager.load(instance, focus)
   const { focusCommands, otherCommands } = focus
     ? getCommandsWithDeferredFocus(commands, instanceUid)

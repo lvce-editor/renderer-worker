@@ -46,4 +46,10 @@ export default defineConfig([
       'unicorn/prefer-top-level-await': 'off',
     },
   },
+  {
+    files: ['packages/renderer-worker/package.json'],
+    rules: {
+      'virtual-dom/no-restricted-dependencies': 'off',
+    },
+  },
 ])

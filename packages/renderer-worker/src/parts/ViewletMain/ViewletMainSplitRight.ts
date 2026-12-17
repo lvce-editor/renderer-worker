@@ -1,4 +1,4 @@
-import type { EditorGroup } from '../EditorGroup/EditorGroup.ts'
+import type { EditorGroup, EditorGroupEditor } from '../EditorGroup/EditorGroup.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as Id from '../Id/Id.js'
 import * as Viewlet from '../Viewlet/Viewlet.js'
@@ -72,13 +72,13 @@ export const splitRight = async (state) => {
   const { groups, x, y, width, height, tabHeight } = state
   const instanceUid = Id.create()
   const newGroups = getNewGroups(groups, x, y, width, height, instanceUid)
-  const commands: any[] = []
+  const commands: unknown[] = []
   const lastGroup = newGroups.at(-2)
   if (!lastGroup) {
     throw new Error('group not found')
   }
   const { activeIndex, editors, tabsUid } = lastGroup
-  let editor = editors[activeIndex]
+  let editor = editors[activeIndex] as EditorGroupEditor | undefined
   if (activeIndex === -1 && editors.length > 0) {
     editor = editors[0]
   }
@@ -106,6 +106,9 @@ export const splitRight = async (state) => {
   }
 
   const realEditor = lastGroup.editors.at(-1)
+  if (!realEditor) {
+    throw new Error('editor not found')
+  }
   const moduleId = await ViewletMap.getModuleId(realEditor.uri)
   // TODO resize the editor in first group
   // TODO use half width for editor in second group
@@ -119,11 +122,10 @@ export const splitRight = async (state) => {
     width / 2,
     contentHeight,
   )
-  // @ts-ignore
   instance.show = false
   instance.setBounds = false
   instance.uid = instanceUid
-  // @ts-ignore
+  // @ts-expect-error the partial viewlet from ViewletManager.create does not match the parameter type inferred from ViewletManager.load's JS defaults
   const instanceCommands = await ViewletManager.load(instance, true)
   const newGroup = newGroups.at(-1)
   if (!newGroup) {
@@ -132,9 +134,7 @@ export const splitRight = async (state) => {
   instanceCommands.push(['Viewlet.setBounds', instanceUid, newGroup.x, state.tabHeight, newGroup.width, contentHeight])
 
   instanceCommands.push(['Viewlet.append', state.uid, instanceUid])
-  if (true) {
-    instanceCommands.push(['Viewlet.focus', instanceUid])
-  }
+  instanceCommands.push(['Viewlet.focus', instanceUid])
 
   const allCommands = [...commands, ...instanceCommands]
   return {

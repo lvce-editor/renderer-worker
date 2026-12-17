@@ -1,4 +1,4 @@
-export const transferrables: any[] = []
+export const transferrables: (new (...args: never[]) => object)[] = []
 
 if (typeof OffscreenCanvas !== 'undefined') {
   transferrables.push(OffscreenCanvas)

@@ -14,8 +14,7 @@ export const closeGroupEditor = (state: MainState, groupIndex: number, index: nu
     }
   }
   const group = groups[groupIndex]
-  // @ts-ignore
-  const { editors, x, y, activeIndex } = group
+  const { editors, activeIndex } = group
   if (editors.length === 1) {
     return closeGroupAllEditors(state, groupIndex)
   }
