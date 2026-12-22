@@ -101,7 +101,7 @@ test.skip('closeOthers - 0 0 - first tab is selected and first tab is focused', 
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 1,
       uri: '/test/file-1.txt',
@@ -150,7 +150,7 @@ test.skip('closeOthers - 0 1 - first tab is focused and second tab is selected',
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 1,
       uri: '/test/file-1.txt',
@@ -199,7 +199,7 @@ test.skip('closeOthers - 0 2 - first tab is focused and third tab is selected', 
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 1,
       uri: '/test/file-1.txt',
@@ -248,7 +248,7 @@ test.skip('closeOthers - 1 0 - second tab is focused and first tab is selected',
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 2,
       uri: '/test/file-2.txt',
@@ -297,7 +297,7 @@ test.skip('closeOthers - 1 1 - second tab is focused and second tab is selected'
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 2,
       uri: '/test/file-2.txt',
@@ -346,7 +346,7 @@ test.skip('closeOthers - 1 2 - second tab is focused and third tab is selected',
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 2,
       uri: '/test/file-2.txt',
@@ -395,7 +395,7 @@ test.skip('closeOthers - 2 0 - third tab is focused and first tab is selected', 
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 3,
       uri: '/test/file-3.txt',
@@ -444,7 +444,7 @@ test.skip('closeOthers - 2 1 - third tab is focused and second tab is selected',
   })
   const { newState } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 3,
       uri: '/test/file-3.txt',
@@ -493,13 +493,13 @@ test.skip('closeOthers - 2 2 - third tab is focused and third tab is selected', 
   })
   const { newState, commands } = await ViewletMainCloseOthers.closeOthers(state)
   const newGroup = newState.groups[0]
-  expect(newGroup.editors).toEqual([
+  expect(newGroup.editors).toStrictEqual([
     {
       uid: 3,
       uri: '/test/file-3.txt',
     },
   ])
-  expect(commands).toEqual([
+  expect(commands).toStrictEqual([
     ['Viewlet.create', 'Editor', 1],
     ['Viewlet.setBounds', 1, 0, 35, 100, 65],
     ['Viewlet.append', 1, 1],
@@ -515,7 +515,7 @@ test.skip('resize', () => {
     width: 200,
     height: 200,
   })
-  expect(newState).toEqual({
+  expect(newState).toStrictEqual({
     activeIndex: -1,
     children: [],
     editors: [],
