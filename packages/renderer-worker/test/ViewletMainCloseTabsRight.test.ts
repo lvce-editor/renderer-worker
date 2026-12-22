@@ -94,7 +94,7 @@ test.skip('closeTabsRight - 0 0 - first tab is focused and first tab is selected
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -142,7 +142,7 @@ test.skip('closeTabsRight - 0 1 - first tab is focused and second tab is selecte
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -190,7 +190,7 @@ test.skip('closeTabsRight - 0 2 - first tab is focused and third tab is selected
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -238,7 +238,7 @@ test.skip('closeTabsRight - 1 0 - second tab is focused and first tab is selecte
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -290,7 +290,7 @@ test.skip('closeTabsRight - 1 1 - second tab is focused and second tab is select
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -342,7 +342,7 @@ test.skip('closeTabsRight - 1 2 - second tab is focused and third tab is selecte
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -394,7 +394,7 @@ test.skip('closeTabsRight - 2 0 - third tab is focused and first tab is selected
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -450,7 +450,7 @@ test.skip('closeTabsRight - 2 1 - third tab is focused and second tab is selecte
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
@@ -506,7 +506,7 @@ test.skip('closeTabsRight - 2 2 - third tab is focused and third tab is selected
     renderedState: {},
   })
   const { newState } = await ViewletMainCloseTabsRight.closeTabsRight(state)
-  expect(newState.groups[0].editors).toEqual([
+  expect(newState.groups[0].editors).toStrictEqual([
     {
       uri: '/test/file-1.txt',
       uid: 1,
