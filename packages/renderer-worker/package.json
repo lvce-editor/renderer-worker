@@ -4,7 +4,7 @@
   "description": "",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lvce-editor/renderer-search-worker.git"
+    "url": "git+https://github.com/lvce-editor/renderer-worker.git"
   },
   "license": "MIT",
   "author": "Lvce Editor",
